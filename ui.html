@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Resize</title>
+  <style>
+    :root {
+      --font-stack: "Inter", sans-serif;
+      --color-bg: #ffffff;
+      --color-text: #333333;
+      --color-text-secondary: #b3b3b3;
+      --color-border: #e6e6e6;
+      --color-primary: #18a0fb;
+      --color-primary-hover: #0d8ce0;
+      --color-input-bg: #ffffff;
+      --color-input-border: #e6e6e6;
+      --color-input-focus: #18a0fb;
+      --spacing-xs: 4px;
+      --spacing-s: 8px;
+      --spacing-m: 16px;
+      --radius-s: 2px;
+      --radius-m: 6px;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      font-size: 11px;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      margin: 0;
+      padding: var(--spacing-m);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-m);
+    }
+
+    /* Typography */
+    h2 {
+      font-size: 11px;
+      font-weight: 600;
+      margin: 0 0 var(--spacing-s) 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-text-secondary);
+    }
+
+    label {
+      display: block;
+      margin-bottom: var(--spacing-xs);
+      font-weight: 500;
+      color: var(--color-text);
+    }
+
+    /* Inputs & Selects */
+    input[type="number"],
+    select {
+      width: 100%;
+      height: 30px;
+      padding: 0 var(--spacing-s);
+      border: 1px solid var(--color-input-border);
+      border-radius: var(--radius-s);
+      font-family: var(--font-stack);
+      font-size: 11px;
+      color: var(--color-text);
+      background-color: var(--color-input-bg);
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--color-input-focus);
+      box-shadow: 0 0 0 1px var(--color-input-focus);
+    }
+
+    input[type="number"]:hover,
+    select:hover {
+      border-color: #b3b3b3;
+    }
+
+    /* Checkboxes */
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-s);
+      margin-bottom: var(--spacing-s);
+      cursor: pointer;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      margin: 0;
+      width: 12px;
+      height: 12px;
+      accent-color: var(--color-primary);
+    }
+
+    .checkbox-group label {
+      margin: 0;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    button {
+      background-color: var(--color-primary);
+      color: white;
+      border: none;
+      height: 32px;
+      padding: 0 var(--spacing-m);
+      border-radius: var(--radius-m);
+      font-family: var(--font-stack);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    /* Layout Helpers */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-s);
+    }
+
+    .row {
+      display: flex;
+      gap: var(--spacing-s);
+    }
+
+    .col {
+      flex: 1;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin: 0;
+      width: 100%;
+    }
+
+    /* Custom Dimensions Toggle */
+    #custom-dimensions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-s);
+    }
+  </style>
+</head>
+
+<body>
+  <h1 id="main-title"
+    style="font-size: 16px; font-weight: 700; margin: 0 0 8px 0; text-align: center; cursor: default; user-select: none;">
+    Click me as hard as you can</h1>
+
+  <div class="section">
+    <div style="background-color: #F0F9FF; padding: 8px; border-radius: 4px; border: 1px solid #BDE3FF;">
+      <p style="margin: 0; color: #333; font-size: 11px; line-height: 1.4;">
+        <strong>How to use:</strong> Select an Instagram post-sized frame (e.g., 1080x1080) on the canvas, choose your
+        target size below, and click Resize.
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Resize Settings</h2>
+    <div>
+      <label for="resize-mode">Target Size</label>
+      <select id="resize-mode">
+        <option value="custom">Custom Dimensions</option>
+        <option value="instagram-square">Instagram Square (1080 × 1080)</option>
+        <option value="instagram-story">Instagram Story (1080 × 1920)</option>
+        <option value="instagram-portrait">Instagram Portrait (1080 × 1350)</option>
+      </select>
+    </div>
+
+    <div id="custom-dimensions">
+      <div class="row">
+        <div class="col">
+          <label for="width">Width</label>
+          <input type="number" id="width" value="1080" />
+        </div>
+        <div class="col">
+          <label for="height">Height</label>
+          <input type="number" id="height" value="1080" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="section">
+    <h2>Smart Options</h2>
+    <div class="checkbox-group">
+      <input type="checkbox" id="adaptive-text" checked />
+      <label for="adaptive-text">Adaptive Text Scaling</label>
+    </div>
+    <div class="checkbox-group">
+      <input type="checkbox" id="content-aware-images" checked />
+      <label for="content-aware-images">Content-Aware Images</label>
+    </div>
+    <div class="checkbox-group">
+      <input type="checkbox" id="adaptive-strokes" checked />
+      <label for="adaptive-strokes">Adaptive Stroke Weights</label>
+    </div>
+  </div>
+
+  <div class="section" style="margin-top: auto;">
+    <button id="resize-btn">
+      Resize Frame
+    </button>
+  </div>
+
+  <script>
+    // Instagram mode presets
+    const instagramModes = {
+      "instagram-square": { width: 1080, height: 1080 },
+      "instagram-story": { width: 1080, height: 1920 },
+      "instagram-portrait": { width: 1080, height: 1350 },
+    };
+
+    // Handle mode selection
+    document.getElementById("resize-mode").onchange = (e) => {
+      const mode = e.target.value;
+      const customDiv = document.getElementById("custom-dimensions");
+      const widthInput = document.getElementById("width");
+      const heightInput = document.getElementById("height");
+
+      if (mode === "custom") {
+        customDiv.style.display = "flex";
+        widthInput.disabled = false;
+        heightInput.disabled = false;
+      } else {
+        // Keep custom div visible but disabled/filled for better UX, or hide it.
+        // Let's hide it to match previous behavior but maybe we can just disable it?
+        // The user asked for "closer to Figma design", Figma often shows values.
+        // Let's stick to hiding for now to avoid confusion, or just update values.
+        // Actually, updating values and keeping it visible is nicer.
+        // But the previous logic hid it. Let's stick to the previous logic for safety
+        // but style it nicely.
+        customDiv.style.display = "none";
+        const preset = instagramModes[mode];
+        if (preset) {
+          widthInput.value = preset.width;
+          heightInput.value = preset.height;
+        }
+      }
+    };
+
+    document.getElementById("resize-btn").onclick = () => {
+      const mode = document.getElementById("resize-mode").value;
+      const width = document.getElementById("width").value;
+      const height = document.getElementById("height").value;
+      const useAdaptiveText =
+        document.getElementById("adaptive-text").checked;
+      const useContentAwareImages = document.getElementById(
+        "content-aware-images"
+      ).checked;
+      const useAdaptiveStrokes =
+        document.getElementById("adaptive-strokes").checked;
+
+      parent.postMessage(
+        {
+          pluginMessage: {
+            type: "alternative-resize-frame",
+            mode: mode,
+            width: parseInt(width),
+            height: parseInt(height),
+            useAdaptiveText,
+            useContentAwareImages,
+            useAdaptiveStrokes,
+          },
+        },
+        "*"
+      );
+    };
+
+    // Easter Egg: Party Mode 🎊
+    let clickCount = 0;
+    const title = document.getElementById('main-title');
+    const btn = document.getElementById('resize-btn');
+
+    title.onclick = () => {
+      clickCount++;
+      if (clickCount === 5) {
+        activatePartyMode();
+        clickCount = 0;
+      }
+    };
+
+    function activatePartyMode() {
+      // 1. Change Title
+      title.textContent = "Click me as hard as you can";
+
+      // 2. Fire Confetti (Button stays the same)
+      if (!document.getElementById('party-styles')) {
+        const style = document.createElement('style');
+        style.id = 'party-styles';
+        style.innerHTML = `
+          .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 9999;
+            pointer-events: none;
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      // 3. Fire Confetti
+      fireConfetti();
+    }
+
+    function fireConfetti() {
+      const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-10px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+        document.body.appendChild(confetti);
+
+        // Animate
+        const duration = Math.random() * 2000 + 1000;
+        const animation = confetti.animate([
+          { top: '-10px', transform: `rotate(${Math.random() * 360}deg)` },
+          { top: '100vh', transform: `rotate(${Math.random() * 360 + 360}deg)` }
+        ], {
+          duration: duration,
+          easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+        });
+
+        animation.onfinish = () => confetti.remove();
+      }
+    }
+  </script>
+</body>
+
+</html>
