@@ -22,6 +22,11 @@ A simple Figma plugin to resize your designs for Instagram posts, stories, and p
 3.  **Configure Options:** Toggle smart features like Adaptive Text or Content-Aware Images as needed.
 4.  **Click Resize:** Hit the "Resize Frame" button to create a resized copy of your design.
 
-## Easter Egg 🎊
+
+## How to Run
+
+1.  **Download the file**
+2.  **Load manifest.json in figma**
+3. **Chin up, Chest up , Chin podikk up,Ready**
 
 Try clicking the plugin title 5 times!
